@@ -48,5 +48,9 @@ class ScreenReaderService : AccessibilityService() {
         const val KEY_ALLOWED_PACKAGES = "allowed_trading_packages"
         @Volatile var lastText: List<String> = emptyList()
             private set
+
+        fun clearLastText() {
+            lastText = emptyList()
+        }
     }
 }

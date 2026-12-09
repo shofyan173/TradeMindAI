@@ -1,6 +1,7 @@
 package com.trademindai.knowledge
 
 object TradingKnowledge {
+    private data class Topic(val terms: List<String>, val materialIndex: Int)
     private val material = listOf(
         "CANDLESTICK" to "Candlestick merangkum open, high, low, close. Body besar menunjukkan dominasi; wick panjang menunjukkan penolakan; doji menandakan keraguan. Hammer, pin bar, dan engulfing perlu konfirmasi lokasi, tren, serta candle berikutnya.",
         "PRICE ACTION & MARKET STRUCTURE" to "HH/HL menunjukkan struktur naik; LH/LL menunjukkan struktur turun. BOS adalah penembusan swing penting searah struktur; CHoCH adalah indikasi awal perubahan karakter. Validasi dengan candle close dan konteks, bukan wick semata.",
@@ -23,30 +24,36 @@ object TradingKnowledge {
         "JURNAL & BACKTEST" to "Catat instrumen, timeframe, setup, entry/stop/target, risiko, hasil dalam R, biaya, screenshot, emosi. Backtest hindari look-ahead bias dan overfitting; evaluasi expectancy, drawdown, profit factor, dan out-of-sample.",
         "CHART READING" to "Mulai dari instrumen dan timeframe. Identifikasi tren/range, tandai zona support-resistance, baca struktur dan candle, periksa volume/indikator, lalu tentukan invalidasi, stop, target, dan ukuran posisi sebelum entry."
     )
+    private val topics = listOf(
+        Topic(listOf("rsi", "relative strength"), 3),
+        Topic(listOf("macd"), 4),
+        Topic(listOf("ema", "sma", "moving average", "golden cross", "death cross"), 5),
+        Topic(listOf("support", "resistance", "breakout", "fakeout", "retest"), 2),
+        Topic(listOf("candlestick", "candle", "doji", "engulfing", "pin bar", "hammer"), 0),
+        Topic(listOf("bos", "choch", "hh", "hl", "lh", "ll", "price action", "market structure"), 1),
+        Topic(listOf("bollinger", "atr", "volatilitas"), 6),
+        Topic(listOf("volume", "order flow", "orderbook", "liquidity", "likuiditas"), 7),
+        Topic(listOf("fibonacci", "retracement"), 9),
+        Topic(listOf("stop loss", "stop-loss", "take profit", "take-profit", "sl", "tp"), 11),
+        Topic(listOf("risiko", "risk", "position size", "position sizing", "risk reward", "rr", "drawdown"), 10),
+        Topic(listOf("forex", "crypto", "bitcoin", "btc", "pip", "lot", "leverage", "margin", "futures", "spot"), 12),
+        Topic(listOf("timeframe", "mtf", "m1", "m5", "m15", "h1", "h4", "daily", "weekly"), 13),
+        Topic(listOf("scalping", "swing trading", "day trading", "strategi"), 14),
+        Topic(listOf("fomo", "psikologi", "revenge trading", "emosi"), 15),
+        Topic(listOf("ict", "smc", "order block", "fair value gap", "fvg"), 16),
+        Topic(listOf("elliott", "wyckoff", "accumulation", "distribution"), 17),
+        Topic(listOf("jurnal", "journal", "backtest", "expectancy", "win rate"), 18),
+        Topic(listOf("chart", "grafik", "analisis"), 19)
+    )
+
     fun answer(question: String): String {
         val q = question.lowercase().trim()
         if (q.isBlank()) return "Tulis pertanyaan trading terlebih dahulu."
-        val terms = listOf(
-            listOf("rsi","relative strength") to 3, listOf("macd") to 4,
-            listOf("ema","sma","moving average","golden cross","death cross") to 5,
-            listOf("support","resistance","breakout","fakeout","retest") to 2,
-            listOf("candlestick","candle","doji","engulfing","pin bar","hammer") to 0,
-            listOf("bos","choch","hh","hl","lh","ll","price action","market structure") to 1,
-            listOf("bollinger","atr","volatilitas") to 6, listOf("volume","order flow","orderbook","liquidity","likuiditas") to 7,
-            listOf("fibonacci","retracement") to 9, listOf("stop loss","stop-loss","take profit","take-profit","sl","tp") to 11,
-            listOf("risiko","risk","position size","position sizing","risk reward","rr","drawdown") to 10,
-            listOf("forex","crypto","bitcoin","btc","pip","lot","leverage","margin","futures","spot") to 12,
-            listOf("timeframe","mtf","m1","m5","m15","h1","h4","daily","weekly") to 13,
-            listOf("scalping","swing trading","day trading","strategi") to 14,
-            listOf("fomo","psikologi","revenge trading","emosi") to 15,
-            listOf("ict","smc","order block","fair value gap","fvg") to 16,
-            listOf("elliott","wyckoff","accumulation","distribution") to 17,
-            listOf("jurnal","journal","backtest","expectancy","win rate") to 18,
-            listOf("chart","grafik","analisis") to 19
-        )
-        val ranked = terms.mapNotNull { (words, index) ->
-            val score = words.sumOf { if (q.contains(it)) if (it.contains(' ')) 3 else 2 else 0 }
-            if (score > 0) index to score else null
+        val ranked: List<Pair<Int, Int>> = topics.mapNotNull { topic ->
+            val score: Int = topic.terms.sumOf { term ->
+                if (q.contains(term)) { if (term.contains(' ')) 3 else 2 } else 0
+            }
+            if (score > 0) Pair(topic.materialIndex, score) else null
         }.sortedByDescending { it.second }
         val index = ranked.firstOrNull()?.first
             ?: return "Topik belum ditemukan di basis pengetahuan offline. Coba: RSI, MACD, candlestick, BOS/CHoCH, support-resistance, Fibonacci, leverage, stop-loss, atau risk/reward. Untuk membaca chart aktual diperlukan data harga atau gambar chart."

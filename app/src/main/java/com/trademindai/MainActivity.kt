@@ -91,7 +91,7 @@ fun App(openSettings: () -> Unit, keyStore: SecureApiKeyStore, gemini: GeminiDir
     fun saveSelectedPackages(packages: Set<String>) {
         selectedPackages = packages
         prefs.edit().putStringSet(ScreenReaderService.KEY_ALLOWED_PACKAGES, packages.toSet()).apply()
-        ScreenReaderService.lastText = emptyList()
+        ScreenReaderService.clearLastText()
     }
 
     MaterialTheme(colorScheme = darkColorScheme(primary = mint, background = bg, surface = panel)) {

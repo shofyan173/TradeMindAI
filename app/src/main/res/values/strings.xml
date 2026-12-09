@@ -1,1 +1,4 @@
-<resources><string name="app_name">TradeMind AI</string><string name="accessibility_description">Pembaca teks layar opsional. Diaktifkan manual oleh pengguna; teks tidak dikirim otomatis.</string></resources>
+<resources>
+ <string name="app_name">TradeMind AI</string>
+ <string name="accessibility_description">Pembaca teks layar opsional. Hanya membaca aplikasi trading yang dipilih secara eksplisit oleh pengguna. Teks tidak dikirim otomatis.</string>
+</resources>

@@ -50,8 +50,8 @@ object TradingKnowledge {
         val q = question.lowercase().trim()
         if (q.isBlank()) return "Tulis pertanyaan trading terlebih dahulu."
         val ranked: List<Pair<Int, Int>> = topics.mapNotNull { topic ->
-            val score: Int = topic.terms.sumOf { term ->
-                if (q.contains(term)) { if (term.contains(' ')) 3 else 2 } else 0
+            val score: Int = topic.terms.fold(0) { total: Int, term: String ->
+                total + if (q.contains(term)) { if (term.contains(' ')) 3 else 2 } else 0
             }
             if (score > 0) Pair(topic.materialIndex, score) else null
         }.sortedByDescending { it.second }
